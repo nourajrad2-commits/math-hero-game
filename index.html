@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة بطل الرياضيات</title>
+<style>
+body {
+  font-family: 'Tahoma', sans-serif;
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  text-align: center;
+  color: #fff;
+  transition: 0.3s;
+}
+.container {
+  margin-top: 50px;
+}
+.card {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 20px;
+  width: 300px;
+  margin: auto;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.correct { background: #28a745; color: white; }
+.wrong { background: #dc3545; color: white; }
+.toggle {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+.dark {
+  background: #121212;
+}
+.dark .card {
+  background: rgba(255,255,255,0.05);
+}
+</style>
+</head>
+<body><button class="toggle" onclick="toggleMode()">🌙 وضع ليلي</button>
+
+<div class="container">
+  <div class="card">
+    <h2>🎮 لعبة بطل الرياضيات</h2>
+    <p id="question">...</p>
+    <input type="number" id="answer" placeholder="اكتب الإجابة">
+    <br>
+    <button onclick="checkAnswer()">تحقق</button>
+    <p id="result"></p>
+    <h3>⭐ النقاط: <span id="score">0</span></h3>
+  </div>
+</div><script>
+let num1, num2, operator;
+let score = 0;
+
+function generateQuestion() {
+  num1 = Math.floor(Math.random() * 10) + 1;
+  num2 = Math.floor(Math.random() * 10) + 1;
+  let ops = ['+', '-', '*', '/'];
+  operator = ops[Math.floor(Math.random() * ops.length)];
+
+  if (operator === '/') {
+    num1 = num1 * num2;
+  }
+
+  document.getElementById('question').innerText = `${num1} ${operator} ${num2} = ؟`;
+}
+
+function checkAnswer() {
+  let userAnswer = Number(document.getElementById('answer').value);
+  let correct;
+
+  switch(operator) {
+    case '+': correct = num1 + num2; break;
+    case '-': correct = num1 - num2; break;
+    case '*': correct = num1 * num2; break;
+    case '/': correct = num1 / num2; break;
+  }
+
+  if (userAnswer === correct) {
+    score++;
+    document.getElementById('result').innerHTML = "🎉 رائع! أنت بطل! استمر هكذا!";
+    document.getElementById('result').className = 'correct';
+  } else {
+    document.getElementById('result').innerHTML = "💪 لا بأس! حاول مرة أخرى، أنت تستطيع!";
+    document.getElementById('result').className = 'wrong';
+  }
+
+  document.getElementById('score').innerText = score;
+  document.getElementById('answer').value = '';
+  generateQuestion();
+}
+
+function toggleMode() {
+  document.body.classList.toggle('dark');
+}
+
+generateQuestion();
+</script></body>
+</html>
